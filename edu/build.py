@@ -130,12 +130,12 @@ card("outro").save(p + ".png"); segs.append((p, imgs[0], du + 0.5))
 parts = []
 for k, (p, img, du) in enumerate(segs):
     z0 = 1.0 + 0.04 * (k % 2)
-    zf = f"scale=w='trunc(980*({z0}+0.05*t/{du:.2f})/2)*2':h=-2:eval=frame"
+    zf = f"scale=w='trunc(880*({z0}+0.05*t/{du:.2f})/2)*2':h=-2:eval=frame"
     cmd = ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", f"{du:.2f}", "-i", p + ".png",
            "-loop", "1", "-t", f"{du:.2f}", "-i", f"{HERE}/img/{img}.webp",
            "-i", os.path.expanduser("~/logo.png"), "-i", p + ".wav",
            "-filter_complex",
-           f"[1:v]format=rgba,{zf}[m];[0:v][m]overlay=x='(W-w)/2':y='690-h/2':eval=frame[b];"
+           f"[1:v]format=rgba,{zf}[m];[0:v][m]overlay=x='(W-w)/2':y='725-h/2':eval=frame[b];"
            f"[2:v]scale=150:150[l];[b][l]overlay=60:55,fps=30,format=yuv420p[v];[3:a]apad=whole_dur={du:.2f},aresample=44100[a]",
            "-map", "[v]", "-map", "[a]", "-t", f"{du:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
            "-c:a", "aac", "-b:a", "160k", f"{p}.mp4"]
