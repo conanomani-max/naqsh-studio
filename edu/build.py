@@ -4,7 +4,7 @@
 import json, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
-IDX = int(sys.argv[1]); OUT = sys.argv[2]
+IDX = int(sys.argv[1]); OUT = os.path.abspath(sys.argv[2])
 HERE = os.path.dirname(os.path.abspath(__file__))
 AR = json.load(open(f"{HERE}/lessons.json"))[IDX]
 EN = json.load(open(f"{HERE}/en.json"))[IDX]
