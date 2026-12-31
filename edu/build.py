@@ -16,7 +16,7 @@ IMGMAP = {
 }
 W, H = 1080, 1920
 FB = f"{HERE}/fonts/IBMPlexSansArabic-Bold.ttf"; FR = f"{HERE}/fonts/IBMPlexSansArabic-Regular.ttf"
-FK = f"{HERE}/fonts/ReemKufi-Bold.ttf"
+FK = f"{HERE}/fonts/IBMPlexSansArabic-Bold.ttf"
 RED = (196, 22, 28); INK = (20, 24, 27); MUTE = (82, 92, 98); OK = (10, 106, 75)
 PIPER = os.path.expanduser("~/tts/v/bin/piper"); VOICE = os.path.expanduser("~/voices/ar_JO-kareem-medium.onnx")
 os.makedirs(OUT, exist_ok=True)
@@ -63,13 +63,12 @@ def header(im):
     d.text((W - 70 - tw - 20, 76), ch, font=f, fill="white", direction="rtl")
     y = draw_lines(d, wrap(d, AR['name'], F(FK, 66), W - 140, "rtl"), F(FK, 66), 160, INK, "rtl", 92)
     d.text((W - 70 - d.textlength(EN['name'], font=F(FR, 32)), y + 4), EN['name'], font=F(FR, 32), fill=MUTE)
-    d.text((70, 82), "ورشة نقش | شرح 3D", font=F(FB, 30), fill=MUTE, direction="rtl")
     return im
 
 def card(kind, i=None, n=None, ar="", en="", opts=None, ok=None, reveal=False):
     im = header(BG.copy()); d = ImageDraw.Draw(im)
-    top = 1270
-    d.rounded_rectangle([40, top, W - 40, H - 120], 22, fill=(255, 255, 255), outline=(205, 211, 214), width=2)
+    top = 1150
+    d.rounded_rectangle([40, top, W - 40, H - 50], 22, fill=(255, 255, 255), outline=(205, 211, 214), width=2)
     y = top + 40
     if kind == "step":
         lab = f"{i}/{n}"; f = F(FB, 40)
@@ -82,16 +81,16 @@ def card(kind, i=None, n=None, ar="", en="", opts=None, ok=None, reveal=False):
         d.text((W - 80 - d.textlength("سؤال للمحترفين 🔧", font=F(FB, 40), direction="rtl"), y), "سؤال للمحترفين", font=F(FB, 40), fill=RED, direction="rtl")
         y += 70
         fa = F(FB, 44); y = draw_lines(d, wrap(d, ar, fa, W - 160, "rtl"), fa, y, INK, "rtl", 66, x1=W - 80) + 20
-        fo = F(FB, 38)
+        fo = F(FB, 36)
         for k, o in enumerate(opts):
             good = reveal and k == ok
-            lines = wrap(d, o, fo, W - 260, "rtl"); h = 30 + 56 * len(lines)
+            lines = wrap(d, o, fo, W - 260, "rtl"); h = 24 + 52 * len(lines)
             d.rounded_rectangle([80, y, W - 80, y + h], 14, fill=(225, 245, 236) if good else (238, 240, 241), outline=OK if good else (205, 211, 214), width=4 if good else 2)
-            d.text((W - 120 - 20, y + 14), "أبج"[k], font=fo, fill=RED, direction="rtl")
-            draw_lines(d, lines, fo, y + 14, OK if good else INK, "rtl", 56, x1=W - 180)
-            y += h + 18
+            d.text((W - 120 - 20, y + 10), "أبج"[k], font=fo, fill=RED, direction="rtl")
+            draw_lines(d, lines, fo, y + 10, OK if good else INK, "rtl", 52, x1=W - 180)
+            y += h + 14
         if reveal:
-            fw = F(FR, 34); draw_lines(d, wrap(d, en, fw, W - 160, "rtl"), fw, y + 6, MUTE, "rtl", 50, x1=W - 80)
+            fw = F(FB, 34); draw_lines(d, wrap(d, en, fw, W - 160, "rtl"), fw, y + 4, OK, "rtl", 50, x1=W - 80)
         else:
             d.text((W - 80 - d.textlength("اكتب جوابك في التعليقات 👇", font=F(FB, 38), direction="rtl"), y + 10), "اكتب جوابك في التعليقات", font=F(FB, 38), fill=RED, direction="rtl")
     elif kind == "outro":
@@ -100,7 +99,7 @@ def card(kind, i=None, n=None, ar="", en="", opts=None, ok=None, reveal=False):
     return im
 
 def tts(text, path):
-    subprocess.run([PIPER, "-m", VOICE, "-f", path, "--length_scale", "1.05", "--sentence_silence", "0.25"], input=text.encode(), check=True, capture_output=True)
+    subprocess.run([PIPER, "-m", VOICE, "-f", path, "--length_scale", "0.95", "--sentence_silence", "0.15"], input=text.encode(), check=True, capture_output=True)
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).decode())
 
 def clean(t):
@@ -109,15 +108,15 @@ def clean(t):
 segs = []  # (png, wav, img, dur)
 imgs = IMGMAP[AR['id']]
 steps = AR['steps']; n = len(steps)
-hook = AR['name'] + "؟ خلني أوريك من الداخل."
+hook = AR['name'] + "؟ شوف من الداخل."
 p = f"{OUT}/s0"; d0 = tts(hook, p + ".wav"); card("hook").save(p + ".png")
 # hook card shows the first step box empty -> use outro-less header only
-im = header(BG.copy()); im.save(p + ".png"); segs.append((p, imgs[0], d0 + 0.4))
+im = header(BG.copy()); im.save(p + ".png"); segs.append((p, imgs[0], d0 + 0.3))
 for i, t in enumerate(steps):
     t = clean(t); p = f"{OUT}/s{i+1}"
     du = tts(t, p + ".wav")
     card("step", i + 1, n, t, EN['steps'][i] if i < len(EN['steps']) else "").save(p + ".png")
-    segs.append((p, imgs[min(i * len(imgs) // n, len(imgs) - 1)], du + 0.5))
+    segs.append((p, imgs[min(i * len(imgs) // n, len(imgs) - 1)], du + 0.35))
 q = AR['q']; p = f"{OUT}/q"
 du = tts("سؤال للمحترفين: " + q['t'] + " اكتب جوابك في التعليقات.", p + ".wav")
 card("quiz", ar=q['t'], opts=q['a']).save(p + ".png"); segs.append((p, imgs[-1], du + 1.5))
@@ -136,8 +135,8 @@ for k, (p, img, du) in enumerate(segs):
            "-loop", "1", "-t", f"{du:.2f}", "-i", f"{HERE}/img/{img}.webp",
            "-i", os.path.expanduser("~/logo.png"), "-i", p + ".wav",
            "-filter_complex",
-           f"[1:v]format=rgba,{zf}[m];[0:v][m]overlay=x='(W-w)/2':y='780-h/2':eval=frame[b];"
-           f"[2:v]scale=150:150[l];[b][l]overlay=60:1720-150+0,fps=30,format=yuv420p[v];[3:a]apad=whole_dur={du:.2f},aresample=44100[a]",
+           f"[1:v]format=rgba,{zf}[m];[0:v][m]overlay=x='(W-w)/2':y='690-h/2':eval=frame[b];"
+           f"[2:v]scale=150:150[l];[b][l]overlay=60:55,fps=30,format=yuv420p[v];[3:a]apad=whole_dur={du:.2f},aresample=44100[a]",
            "-map", "[v]", "-map", "[a]", "-t", f"{du:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
            "-c:a", "aac", "-b:a", "160k", f"{p}.mp4"]
     subprocess.run(cmd, check=True); parts.append(p + ".mp4")
