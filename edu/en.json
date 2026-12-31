@@ -1,0 +1,323 @@
+[
+ {
+  "id": "lesson-strokes",
+  "name": "How petrol becomes rotation",
+  "steps": [
+   "Intake stroke: the piston moves down with the intake valves open, so air and fuel enter. Watch cylinder one, on the chain side, in blue.",
+   "Compression stroke: every valve is shut and the piston moves up, squeezing the mixture into a small space and heating it.",
+   "Power stroke: the spark plug ignites the mixture and the gas drives the piston down hard. Only this stroke makes power.",
+   "Exhaust stroke: the exhaust valves open and the piston moves up, pushing out the burnt gas. Then the cycle starts again.",
+   "The connecting rod passes the piston’s push to the crankshaft, and the motion becomes rotation. The crankshaft turns two times in each full cycle."
+  ],
+  "q": {
+   "t": "In which stroke are all valves shut while the piston moves up?",
+   "a": [
+    "Intake",
+    "Compression",
+    "Exhaust"
+   ],
+   "ok": 1,
+   "why": "Compression needs a sealed cylinder. That is why one leaking valve weakens the whole cylinder."
+  }
+ },
+ {
+  "id": "lesson-timing",
+  "name": "What opens the valves, and when",
+  "steps": [
+   "The crankshaft drives the chain and the chain drives the camshaft. The cam gear has double the teeth, so it turns at half the speed.",
+   "The shaft carries lobes. When a lobe reaches a valve it pushes it open, and when it moves away the spring closes it.",
+   "Each cylinder here has four valves: two for intake and two for exhaust. Their edges seal the pressure in the cylinder.",
+   "Timing means each valve opens at the right moment for the piston’s position. If the chain jumps a tooth, that order is lost."
+  ],
+  "q": {
+   "t": "If the crankshaft turns two times, how many turns does the camshaft make?",
+   "a": [
+    "One turn",
+    "Two turns",
+    "Four turns"
+   ],
+   "ok": 0,
+   "why": "The camshaft turns at half crankshaft speed, because each valve opens once per full cycle."
+  }
+ },
+ {
+  "id": "lesson-water",
+  "name": "The coolant’s journey",
+  "steps": [
+   "The pump pushes coolant round the cylinders first, then up to the head where it is hottest. Blue is cool and red is hot.",
+   "The thermostat is a gate opened by heat. Shut, it lets the engine warm up quickly. Open, it sends coolant to the radiator.",
+   "The radiator spreads coolant through thin tubes with fins between them, and the air carries the heat away.",
+   "In traffic no air comes from the front, so the fan pulls air through instead."
+  ],
+  "q": {
+   "t": "Temperature climbs in traffic and drops on the highway. What do you check first?",
+   "a": [
+    "Water pump",
+    "Radiator cap",
+    "Radiator fan"
+   ],
+   "ok": 2,
+   "why": "On the highway moving air is enough. In traffic cooling depends on the fan, so start there."
+  }
+ },
+ {
+  "id": "lesson-oil",
+  "name": "The oil’s journey",
+  "steps": [
+   "Oil collects in the pan under the engine, and the pump draws it from there.",
+   "Oil goes through the filter first, leaving metal particles and dirt behind before it reaches the parts.",
+   "After the filter, oil reaches the crankshaft and rod bearings, rises to the camshafts, and falls back to the pan by its own weight.",
+   "The coolant and oil passages are close but never meet. The head gasket keeps them apart, and if it burns they mix."
+  ],
+  "q": {
+   "t": "You find the oil the colour of milky coffee. What does it mean?",
+   "a": [
+    "Coolant got into the oil",
+    "The oil is only old",
+    "Too much oil"
+   ],
+   "ok": 0,
+   "why": "Don’t run the engine. Mixed oil can’t protect the bearings. Look for the cause at the head gasket or oil cooler."
+  }
+ },
+ {
+  "id": "lesson-fuel",
+  "name": "From the tank to the cylinder",
+  "steps": [
+   "A pump inside the tank pushes petrol forward at a steady pressure.",
+   "The fuel rail is a pipe that gives every injector the same pressure.",
+   "The injector is an electric valve. The computer decides how long it opens, and longer means more fuel.",
+   "This sensor measures the incoming air. The computer works out fuel from it, so a wrong reading means a wrong mixture."
+  ],
+  "q": {
+   "t": "A dirty air sensor reads lower than the real airflow. What happens to the mixture?",
+   "a": [
+    "Rich",
+    "Lean",
+    "No change"
+   ],
+   "ok": 1,
+   "why": "The computer thinks there is little air and injects less fuel, while the real air is more, so the mixture goes lean."
+  }
+ },
+ {
+  "id": "lesson-exhaust",
+  "name": "What the exhaust tells you",
+  "steps": [
+   "Gathers exhaust from the cylinders. A crack makes a ticking noise that shows when the engine is cold.",
+   "The first sensor tells the computer whether the mixture is rich or lean, so it keeps adjusting injection.",
+   "The catalytic converter turns harmful gases into less harmful ones. Unburnt fuel entering it can melt it inside.",
+   "The second sensor watches the converter. If its reading starts to copy the first one, the converter is probably weak."
+  ],
+  "q": {
+   "t": "A car has a long-running misfire, then a catalyst efficiency code appears. Where do you start?",
+   "a": [
+    "Replace the converter at once",
+    "Replace the second sensor",
+    "Fix the misfire first"
+   ],
+   "ok": 2,
+   "why": "The misfire sends unburnt fuel into the converter. Replace the converter first and the new one fails too."
+  }
+ },
+ {
+  "id": "lesson-gearbox",
+  "name": "How an automatic gearbox shifts",
+  "steps": [
+   "The torque converter links engine and gearbox through oil, so the car can stop with the engine running.",
+   "Planetary gears give different ratios without separating the gears. The result depends on which part is held still.",
+   "Clutch plates hold one part or join it to another. When they wear, engine speed rises but road speed doesn’t.",
+   "The valve body sends oil pressure to the clutch that is needed, on the computer’s command."
+  ],
+  "q": {
+   "t": "The engine revs up under throttle but the car doesn’t accelerate. What is most likely?",
+   "a": [
+    "Slipping clutch plates",
+    "A failed starter",
+    "Wheel balance"
+   ],
+   "ok": 0,
+   "why": "Drive is lost between the plates. Check the gearbox oil level and colour before anything else."
+  }
+ },
+ {
+  "id": "lesson-fourwd",
+  "name": "Which wheels push the car",
+  "steps": [
+   "Four cars on dry tarmac. The blue line shows which wheels receive drive in each one.",
+   "On sand the second axle joins in on the all-wheel and four-wheel drive cars, while the front and rear drive cars stay on one axle.",
+   "Four-wheel drive is on, yet the car is stuck. Two opposite wheels have no grip, and an open differential gives the gripping ones the same small torque.",
+   "We switched on the rear differential lock, so the gripping rear wheel now pushes on its own and the car moves."
+  ],
+  "q": {
+   "t": "Why shouldn’t you use 4H on dry tarmac?",
+   "a": [
+    "It weakens the brakes",
+    "Both shafts are tied to one speed and wind up in a turn",
+    "It stops the air conditioning"
+   ],
+   "ok": 1,
+   "why": "Front wheels travel further in a turn. Sand allows a little slip, and dry tarmac doesn’t."
+  }
+ },
+ {
+  "id": "lesson-brake",
+  "name": "From the pedal to a stop",
+  "steps": [
+   "The pedal is a lever that multiplies your foot’s force before it reaches the booster.",
+   "The booster uses engine vacuum to add force. When it fails, the pedal goes hard.",
+   "The master cylinder turns force into fluid pressure in two separate circuits, so one still works if the other leaks.",
+   "Fluid pressure pushes the caliper piston, which grips the disc from both sides.",
+   "The pads rub the disc and turn motion into heat. That is why brakes fade when they overheat on a long descent."
+  ],
+  "q": {
+   "t": "The pedal sinks slowly while you hold it, with no outside leak. What is most likely?",
+   "a": [
+    "New pads",
+    "Wheel balance",
+    "An internal leak in the master cylinder"
+   ],
+   "ok": 2,
+   "why": "Fluid slips past the seals inside the master cylinder, so pressure drops with no trace outside. Don’t drive until it is repaired."
+  }
+ },
+ {
+  "id": "lesson-abs",
+  "name": "How ABS prevents a skid",
+  "steps": [
+   "A sensor at each wheel measures its speed. A wheel slowing faster than the others is about to lock.",
+   "The ABS unit releases that wheel’s pressure and restores it many times a second. That is the pulsing you feel in the pedal.",
+   "A wheel that doesn’t lock can still steer, so you can avoid what is ahead while braking."
+  ],
+  "q": {
+   "t": "What do you do when the pedal pulses in an emergency stop?",
+   "a": [
+    "Lift your foot",
+    "Keep pressing and steer",
+    "Pump the pedal"
+   ],
+   "ok": 1,
+   "why": "The system releases and applies faster than you can. Press hard and steady, and steer."
+  }
+ },
+ {
+  "id": "lesson-susp",
+  "name": "Spring and damper",
+  "steps": [
+   "The spring carries the car’s weight and absorbs a bump by compressing.",
+   "The damper stops the spring bouncing after the bump. Without it the car keeps bouncing.",
+   "The control arm fixes the wheel’s position and lets it move only up and down.",
+   "The ball joint lets the wheel steer and rise together. Play in it is dangerous, because the wheel may separate."
+  ],
+  "q": {
+   "t": "The car bounces several times after every speed bump. What is most likely?",
+   "a": [
+    "Dampers",
+    "Brake pads",
+    "Alternator"
+   ],
+   "ok": 0,
+   "why": "The spring returns the bump and the damper stops it. Repeated bouncing means a weak damper."
+  }
+ },
+ {
+  "id": "lesson-steer",
+  "name": "From the steering wheel to the road",
+  "steps": [
+   "The steering wheel turns a column with joints that reaches the bottom of the car.",
+   "The steering rack turns rotation into left and right movement.",
+   "The tie rod carries that movement to the wheel. Play at its end makes the steering loose.",
+   "The wheel bearing supports it as it spins. When it fails you hear a hum that grows with speed and changes in a turn."
+  ],
+  "q": {
+   "t": "A hum gets louder when you turn left. Which side do you suspect first?",
+   "a": [
+    "Left",
+    "Right",
+    "Side doesn’t matter"
+   ],
+   "ok": 1,
+   "why": "Turning left moves weight to the right, so the loaded bearing gets louder. Confirm it with the car raised."
+  }
+ },
+ {
+  "id": "lesson-start",
+  "name": "What happens when you turn the key",
+  "steps": [
+   "The battery stores energy. Starting is its hardest moment, because the starter draws a large current.",
+   "The switch sends only a small current. It is the start command, not the starter’s power.",
+   "The relay takes the small current and closes a bigger circuit.",
+   "The starter solenoid pushes the gear into the flywheel, then connects the large current and the engine turns.",
+   "Current needs a way back. A corroded ground cable stops starting even with a good battery."
+  ],
+  "q": {
+   "t": "The battery reads 12.6 volts, you hear one click and the starter doesn’t turn. What is the right step?",
+   "a": [
+    "Replace the battery",
+    "Replace the starter at once",
+    "Measure voltage drop across the cables while cranking"
+   ],
+   "ok": 2,
+   "why": "Voltage at rest doesn’t reveal a weak cable. Measuring under load does."
+  }
+ },
+ {
+  "id": "lesson-charge",
+  "name": "How the battery is charged",
+  "steps": [
+   "The belt carries rotation from the crankshaft to the alternator. A slack belt squeals and charges poorly.",
+   "The alternator turns rotation into electricity, running the car and recharging the battery.",
+   "The fuse box shares out the power. A fuse blows to protect the wire, so never fit a higher rating."
+  ],
+  "q": {
+   "t": "The fuse blows every time you fit one. What is right?",
+   "a": [
+    "Find the short in the circuit",
+    "Fit a bigger fuse",
+    "Wrap the fuse in foil"
+   ],
+   "ok": 0,
+   "why": "The fuse protects you from a wire fire. Blowing again and again means a short or an overload."
+  }
+ },
+ {
+  "id": "lesson-ac",
+  "name": "How the air conditioning cools",
+  "steps": [
+   "The compressor squeezes the gas, raising its pressure and temperature together.",
+   "The condenser at the front gives off that heat, and the gas turns to liquid.",
+   "The expansion valve lets liquid through a narrow opening, so its pressure falls and its temperature drops suddenly.",
+   "Cabin air passes over the cold evaporator and cools, leaving its moisture as water that drips under the car."
+  ],
+  "q": {
+   "t": "The air conditioning is cold on the highway and weak when stopped. What do you check first?",
+   "a": [
+    "Cabin filter",
+    "Airflow over the condenser",
+    "Fuel tank"
+   ],
+   "ok": 1,
+   "why": "When stopped, the condenser depends on the fan. If it is weak or the condenser is dusty, pressure rises and cooling drops."
+  }
+ },
+ {
+  "id": "lesson-ev",
+  "name": "How an electric car moves",
+  "steps": [
+   "The onboard charger turns household alternating current into direct current that the battery can store.",
+   "The battery in the floor is at a high, dangerous voltage. Don’t open it or touch the orange cables without certified training.",
+   "The inverter turns direct current into alternating current, and controls speed through its frequency.",
+   "The motor drives the wheels. When you lift your foot it acts as a generator and returns some energy to the battery."
+  ],
+  "q": {
+   "t": "Why do an electric car’s brake pads often last longer?",
+   "a": [
+    "It weighs less",
+    "It has no brakes",
+    "The motor slows the car and recovers energy"
+   ],
+   "ok": 2,
+   "why": "Much of the slowing comes from the motor. Still check the discs, because light use can let them rust."
+  }
+ }
+]
