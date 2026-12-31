@@ -115,7 +115,7 @@ im = header(BG.copy()); im.save(p + ".png"); segs.append((p, imgs[0], d0 + 0.3))
 for i, t in enumerate(steps):
     t = clean(t); p = f"{OUT}/s{i+1}"
     du = tts(t, p + ".wav")
-    card("step", i + 1, n, t, EN['steps'][i] if i < len(EN['steps']) else "").save(p + ".png")
+    card("step", i + 1, n, t, " ".join(x for x in re.split(r"(?<=\.)\s+", EN['steps'][i] if i < len(EN['steps']) else "") if not x.startswith("Watch"))).save(p + ".png")
     segs.append((p, imgs[min(i * len(imgs) // n, len(imgs) - 1)], du + 0.35))
 q = AR['q']; p = f"{OUT}/q"
 du = tts("سؤال للمحترفين: " + q['t'] + " اكتب جوابك في التعليقات.", p + ".wav")
