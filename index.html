@@ -120,6 +120,18 @@ section{padding-block:88px}
 @media (max-width:900px){.work,.work.half,.work.feature{grid-column:span 3}.work.feature{flex-direction:column}.work.feature .vis{flex:auto}}
 @media (max-width:620px){.works{grid-template-columns:1fr}.work,.work.half,.work.feature{grid-column:auto}}
 
+/* real-project cards + video ads */
+.work .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--ink)}
+.work .shot img{display:block;width:100%;height:auto}
+.work.feature .shot{flex:0 0 40%}
+.links2{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:760px}
+.vid{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block}
+.vid h3{font-size:19px;font-weight:600}
+.vid p{color:var(--mist);font-size:14px;margin:0}
+@media (max-width:520px){.vids{grid-template-columns:1fr;max-width:360px;margin-inline:auto}}
+
 /* SERVICES */
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--line)}
 .svc{padding:28px 24px 28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
@@ -168,9 +180,9 @@ input,select,textarea{font:inherit;font-size:15px;color:var(--pearl);background:
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .tel{direction:ltr;text-align:start}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills input{position:absolute;opacity:0;pointer-events:none}
-.pills label{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--pearl);font-size:14px;font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.pills input{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.pills label{direction:ltr;unicode-bidi:isolate;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--pearl);font-size:14px;font-variant-numeric:tabular-nums}
 .pills input:checked+label{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold-hi)}
 .pills input:focus-visible+label{outline:2px solid var(--gold-hi);outline-offset:2px}
 .err{color:#E89A86;font-size:13px;grid-column:1/-1}
@@ -226,6 +238,7 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
     </a>
     <nav class="links" aria-label="Main">
       <a href="#works" data-k="nav1">الأعمال</a>
+      <a href="#videos" data-k="nav5">الفيديو</a>
       <a href="#services" data-k="nav2">الخدمات</a>
       <a href="#about" data-k="nav3">من نحن</a>
       <a href="#contact" data-k="nav4">تواصل معنا</a>
@@ -281,50 +294,92 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
       </div>
       <div class="works">
         <article class="work feature">
-          <div class="vis" aria-hidden="true">
-            <div class="inv-row"><span>عسل سدر · Sidr</span><span>18.500</span></div>
-            <div class="inv-row"><span>عسل سمر · Samr</span><span>12.000</span></div>
-            <div class="inv-row"><span>VAT 5%</span><span>1.525</span></div>
-            <div class="inv-row tot"><span>الإجمالي ر.ع</span><span>32.025</span></div>
-            <div class="bubble">✓ تم إرسال فاتورتك إلى +968 ••••</div>
-          </div>
+          <div class="shot"><img src="media/maani-before-after.jpg" alt="" loading="lazy" width="810" height="1012"></div>
           <div class="body">
-            <div class="kind" data-k="w1k">نظام أعمال · أتمتة واتساب</div>
-            <h3 data-k="w1t">رهش — فواتير تصل للعميل على واتساب</h3>
-            <p data-k="w1d">نظام فوترة لمتجر عسل بثلاثة فروع: يُدخل الموظف رقم العميل ويضغط «تم»، فتصل الفاتورة ثنائية اللغة بالريال العماني مباشرة على واتساب، مع حفظ بيانات العملاء ورسالة ترحيب بدون فاتورة.</p>
-            <div class="chips"><span class="chip">WhatsApp API</span><span class="chip" data-k="cBi">عربي / English</span><span class="chip">OMR · VAT</span></div>
-            <a class="live" href="https://rahash-om.netlify.app" target="_blank" rel="noopener" data-k="visit">زيارة الموقع ↗</a>
+          <div class="kind" data-k="x1k"></div>
+          <h3 data-k="x1t"></h3>
+          <p data-k="x1d"></p>
+          <div class="chips"><span class="chip">WhatsApp</span><span class="chip">Admin</span><span class="chip">عربي / English</span></div>
+          <div class="links2"><a class="live" href="https://maani-alteeb.netlify.app" target="_blank" rel="noopener" data-k="visit"></a><a class="live" href="#videos" data-k="watchAd"></a></div>
           </div>
         </article>
-        <article class="work">
-          <div class="vis" aria-hidden="true"><div class="qr"></div><div style="text-align:center" data-k="w2v">امسح لعرض القائمة</div></div>
-          <div class="kind" data-k="w2k">مطاعم ومقاهي</div>
-          <h3 data-k="w2t">قائمة طعام رقمية بـ QR</h3>
-          <p data-k="w2d">قائمة سريعة على الجوال، تتحدّث أسعارها فوراً بدون طباعة جديدة.</p>
-          <div class="chips"><span class="chip">QR</span><span class="chip">Mobile-first</span></div>
+        <article class="work ">
+          <div class="vis" aria-hidden="true"><div class="bubble">صحون مشكل · بقلاوة · رهش بالوزن</div><div class="bubble">✓ تم تأكيد طلبك</div></div>
+          <div class="kind" data-k="x2k"></div>
+          <h3 data-k="x2t"></h3>
+          <p data-k="x2d"></p>
+          <div class="chips"><span class="chip">WhatsApp Bot</span><span class="chip">Cart</span></div>
+          <a class="live" href="https://rahash-om.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
         </article>
         <article class="work half">
-          <div class="vis" aria-hidden="true"><div class="linkbar" data-k="lb1">اطلب عبر واتساب</div><div class="linkbar">Instagram</div><div class="linkbar" data-k="lb3">الموقع على الخريطة</div></div>
-          <div class="kind" data-k="w3k">هوية رقمية</div>
-          <h3 data-k="w3t">صفحة رابط واحد للأعمال</h3>
-          <p data-k="w3d">رابط واحد في البايو يجمع الطلب والتواصل والموقع، بهوية المشروع نفسها.</p>
-          <div class="chips"><span class="chip">Link-in-bio</span><span class="chip" data-k="cBrand">هوية مخصصة</span></div>
+          <div class="vis" aria-hidden="true"><div class="inv-row"><span>سديم · 50ml</span><span>15.000</span></div><div class="inv-row"><span>VAT 5%</span><span>0.750</span></div><div class="inv-row tot"><span>الإجمالي ر.ع</span><span>15.750</span></div></div>
+          <div class="kind" data-k="x3k"></div>
+          <h3 data-k="x3t"></h3>
+          <p data-k="x3d"></p>
+          <div class="chips"><span class="chip">Cart</span><span class="chip">Admin</span><span class="chip">B2B</span></div>
+          <a class="live" href="https://abaq-alabeer.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
         </article>
         <article class="work half">
-          <div class="vis" aria-hidden="true"><div class="cal"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i></div></div>
-          <div class="kind" data-k="w4k">أداة تسويق</div>
-          <h3 data-k="w4t">مخطط المحتوى الشهري</h3>
-          <p data-k="w4d">تُدخل بيانات المشروع أول كل شهر، فتخرج خطة نشر لشهر كامل، محفوظة باسم كل عميل للتعديل لاحقاً.</p>
-          <div class="chips"><span class="chip" data-k="cPlan">خطة شهرية</span><span class="chip">Instagram</span></div>
+          <div class="vis" aria-hidden="true"><div class="linkbar">Drive-thru</div><div class="linkbar">Dine-in</div><div class="linkbar">Loyalty ★★★★☆</div></div>
+          <div class="kind" data-k="x4k"></div>
+          <h3 data-k="x4t"></h3>
+          <p data-k="x4d"></p>
+          <div class="chips"><span class="chip">Menu</span><span class="chip">Loyalty</span><span class="chip">POS</span></div>
+          <a class="live" href="https://blk-cafe.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
         </article>
-        <article class="work" style="grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:22px">
-          <div class="body" style="flex:1 1 320px">
-            <div class="kind" data-k="w5k">تطبيق · منصة</div>
-            <h3 data-k="w5t">منصة المشاريع المنزلية والمتاجر الصغيرة</h3>
-            <p data-k="w5d">تطبيق يجمع أصحاب المشاريع المنزلية الذين يبيعون عبر انستجرام وواتساب في مكان واحد، بمتجر وطلبات لكل تاجر.</p>
-          </div>
-          <div class="chips" style="margin:0"><span class="chip">App</span><span class="chip" data-k="cStore">متاجر</span><span class="chip" data-k="cOrders">طلبات</span></div>
+        <article class="work ">
+          <div class="vis" aria-hidden="true"><div class="inv-row"><span>🟢</span><span>07:28</span></div><div class="inv-row"><span>🔴</span><span>07:46</span></div></div>
+          <div class="kind" data-k="x5k"></div>
+          <h3 data-k="x5t"></h3>
+          <p data-k="x5d"></p>
+          <div class="chips"><span class="chip">GPS</span><span class="chip">Points</span></div>
+          <a class="live" href="https://naqsh-hudoor.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
         </article>
+        <article class="work ">
+          <div class="vis" aria-hidden="true"><div class="bubble">💊 08:00 ✓</div><div class="bubble">💊 20:00 ✓</div></div>
+          <div class="kind" data-k="x6k"></div>
+          <h3 data-k="x6t"></h3>
+          <p data-k="x6d"></p>
+          <div class="chips"><span class="chip">WhatsApp</span><span class="chip">Reminders</span></div>
+          <a class="live" href="https://sanad-oman.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
+        </article>
+        <article class="work ">
+          <div class="vis" aria-hidden="true"><div class="cal"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i></div></div>
+          <div class="kind" data-k="x7k"></div>
+          <h3 data-k="x7t"></h3>
+          <p data-k="x7d"></p>
+          <div class="chips"><span class="chip">Booking</span><span class="chip">Multi-branch</span></div>
+          <a class="live" href="https://balsam-clinic-sxjw.onrender.com" target="_blank" rel="noopener" data-k="visit"></a>
+        </article>
+        <article class="work half">
+          <div class="vis" aria-hidden="true"><div class="linkbar">ENGINE · BRAKES · HYBRID</div><div style="text-align:center">P0300 → 🔧</div></div>
+          <div class="kind" data-k="x8k"></div>
+          <h3 data-k="x8t"></h3>
+          <p data-k="x8d"></p>
+          <div class="chips"><span class="chip">3D</span><span class="chip">Fault codes</span></div>
+          <a class="live" href="https://warsha-naqsh.netlify.app" target="_blank" rel="noopener" data-k="visit"></a>
+        </article>
+        <article class="work half">
+          <div class="vis" aria-hidden="true"><div class="qr"></div></div>
+          <div class="kind" data-k="x9k"></div>
+          <h3 data-k="x9t"></h3>
+          <p data-k="x9d"></p>
+          <div class="chips"><span class="chip">QR</span><span class="chip">Link-in-bio</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow" data-k="vEye"></div><h2 class="disp" data-k="vTitle"></h2></div>
+        <p data-k="vLede"></p>
+      </div>
+      <div class="vids">
+        <article class="vid"><video controls playsinline preload="none" poster="media/naqsh-ad.jpg"><source src="media/naqsh-ad.mp4" type="video/mp4"></video><h3 data-k="ad1t"></h3><p data-k="ad1d"></p></article>
+        <article class="vid"><video controls playsinline preload="none" poster="media/maani-ad.jpg"><source src="media/maani-ad.mp4" type="video/mp4"></video><h3 data-k="ad2t"></h3><p data-k="ad2d"></p></article>
       </div>
     </div>
   </section>
@@ -341,6 +396,7 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
         <div class="svc"><svg viewBox="0 0 32 32"><path d="M6 26l2-6a11 11 0 1 1 4 4z"/><path d="M12 13h8M12 17h5"/></svg><h3 data-k="s2t">أنظمة أعمال وأتمتة واتساب</h3><p data-k="s2d">فواتير، تأكيد طلبات، ورسائل ترحيب تُرسل تلقائياً للعميل.</p><span class="from" data-k="s2p">يبدأ من 350 ر.ع</span></div>
         <div class="svc"><svg viewBox="0 0 32 32"><rect x="4" y="4" width="10" height="10"/><rect x="18" y="4" width="10" height="10"/><rect x="4" y="18" width="10" height="10"/><path d="M18 18h4v4h-4zM24 24h4v4h-4z"/></svg><h3 data-k="s3t">قوائم QR وصفحات الروابط</h3><p data-k="s3d">للمطاعم والمقاهي والمشاريع المنزلية، جاهزة خلال أيام.</p><span class="from" data-k="s3p">يبدأ من 60 ر.ع</span></div>
         <div class="svc"><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg><h3 data-k="s4t">تطبيقات ومنصات</h3><p data-k="s4d">منصات متعددة التجار، لوحات تحكم، وتطبيقات ويب قابلة للتوسع.</p><span class="from" data-k="s4p">حسب النطاق</span></div>
+        <div class="svc"><svg viewBox="0 0 32 32"><rect x="4" y="7" width="18" height="18" rx="2"/><path d="M22 13l6-4v14l-6-4z"/></svg><h3 data-k="s5t">إعلانات فيديو قصيرة</h3><p data-k="s5d">ريلز وستوري لمنتجاتك، بتعليق صوتي عربي ومن صورك الحقيقية.</p><span class="from" data-k="s5p">حسب الطلب</span></div>
       </div>
     </div>
   </section>
@@ -356,8 +412,8 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
         <p data-k="a1">نقش ستوديو استوديو رقمي مستقل من مسقط، يصمّم ويبني المواقع والأنظمة للمشاريع العُمانية: من المتجر العائلي إلى العلامة ذات الفروع.</p>
         <p data-k="a2">نبدأ من مشكلة حقيقية في يومك: فاتورة ورقية تضيع، طلبات متفرقة في الواتساب، أو حساب انستجرام بلا موقع. ثم نبني لها حلاً أنيقاً يعمل فعلاً، ونبقى معك بعد الإطلاق.</p>
         <div class="values">
-          <div><span data-k="v1">الدقّة</span><small data-k="v1d">كل بكسل وكل رسالة مدروسة.</small></div>
-          <div><span data-k="v2">المحلّية</span><small data-k="v2d">نفهم السوق العُماني والريال والـ 968.</small></div>
+          <div><span data-k="v1">الدقّة</span><small data-k="ad1d">كل بكسل وكل رسالة مدروسة.</small></div>
+          <div><span data-k="v2">المحلّية</span><small data-k="ad2d">نفهم السوق العُماني والريال والـ 968.</small></div>
           <div><span data-k="v3">الاستمرارية</span><small data-k="v3d">دعم ومتابعة بعد التسليم.</small></div>
         </div>
       </div>
@@ -413,6 +469,7 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
             <option value="s2t" data-k="s2t">أنظمة أعمال وأتمتة واتساب</option>
             <option value="s3t" data-k="s3t">قوائم QR وصفحات الروابط</option>
             <option value="s4t" data-k="s4t">تطبيقات ومنصات</option>
+            <option value="s5t" data-k="s5t">إعلانات فيديو قصيرة</option>
           </select>
         </div>
         <div class="f full"><span style="font-size:13px;color:var(--mist)" data-k="fBudget">الميزانية التقريبية (ر.ع)</span>
@@ -455,7 +512,7 @@ html[dir="rtl"] .fab{inset-inline-end:auto;left:calc(20px + env(safe-area-inset-
 const CONTACT = {
   whatsapp: "96879080097",       // رقمك بدون + أو مسافات
   instagram: "naqsh.s.om",
-  email: "hello@naqsh.om"
+  email: "naqsh.studio.om@gmail.com"
 };
 
 const T = {
@@ -467,7 +524,7 @@ wEye:"الأعمال",wTitle:"مشاريع حقيقية، تعمل كل يوم",
 w1k:"نظام أعمال · أتمتة واتساب",w1t:"رهش — فواتير تصل للعميل على واتساب",w1d:"نظام فوترة لمتجر عسل بثلاثة فروع: يُدخل الموظف رقم العميل ويضغط «تم»، فتصل الفاتورة ثنائية اللغة بالريال العماني مباشرة على واتساب، مع حفظ بيانات العملاء ورسالة ترحيب بدون فاتورة.",
 cBi:"عربي / English",visit:"زيارة الموقع ↗",w2v:"امسح لعرض القائمة",w2k:"مطاعم ومقاهي",w2t:"قائمة طعام رقمية بـ QR",w2d:"قائمة سريعة على الجوال، تتحدّث أسعارها فوراً بدون طباعة جديدة.",
 lb1:"اطلب عبر واتساب",lb3:"الموقع على الخريطة",w3k:"هوية رقمية",w3t:"صفحة رابط واحد للأعمال",w3d:"رابط واحد في البايو يجمع الطلب والتواصل والموقع، بهوية المشروع نفسها.",cBrand:"هوية مخصصة",
-w4k:"أداة تسويق",w4t:"مخطط المحتوى الشهري",w4d:"تُدخل بيانات المشروع أول كل شهر، فتخرج خطة نشر لشهر كامل، محفوظة باسم كل عميل للتعديل لاحقاً.",cPlan:"خطة شهرية",
+nav5:"الفيديو",wLede:"متاجر بسلة وطلب على الواتساب، أنظمة حضور وتذكير وحجوزات، وتعليم بمجسمات 3D. كلها منشورة وتقدر تجربها الحين.",x1k:"متجر إلكتروني · إعادة تصميم",x1t:"معاني الطيب — بخور نزوى",x1d:"هوية مأخوذة من علبة المحل وجرّته، قسم «اختر بخورك» بثلاث تبويبات، سلة بكوبون وضريبة ترسل الطلب على واتساب، ولوحة تحكم لتعديل الأسعار والمنتجات.",watchAd:"شاهد الإعلان ↓",x2k:"متجر · بوت واتساب",x2t:"رهش — حلويات عُمانية",x2d:"موقع بسلة ترسل الطلب على واتساب، وبوت طلبات بالأزرار: القسم والمنتج والكمية والاستلام أو التوصيل، بالعربي والإنجليزي.",x3k:"متجر عطور",x3t:"عبق العبير — عطور نزوى",x3d:"عطور ولوشن بسلة للواتساب، وطلب عرض سعر للشركات، ولوحة إدارة للمنتجات والصور.",x4k:"مقاهي · نموذج",x4t:"BLK Coffee — الريان، قطر",x4d:"منيو بأقسام، طلب استلام من السيارة أو داخل المقهى، تتبّع الطلب وبطاقة ولاء.",x5k:"نظام موظفين",x5t:"نظام الحضور والنقاط",x5d:"تحضير الموظفين بالموقع ونقاط أخضر وأحمر وأسود، ولوحة للمدير.",x6k:"رعاية · واتساب",x6t:"السند — تذكير الدواء",x6d:"تذكير كبار السن بمواعيد الدواء على واتساب، وتنبيه أبنائهم.",x7k:"نظام عيادات",x7t:"عيادات بلسم",x7d:"نظام عيادة بثلاثة فروع: مواعيد وحجوزات ولوحة إدارة.",x8k:"تعليم · 3D",x8t:"ورشة نقش — تعليم السيارات",x8d:"سيارة شفافة فيها 15 نظاماً و163 قطعة 3D، مع أعراض التلف وطريقة الفحص وبحث في أكواد الأعطال.",x9k:"مطاعم ومقاهي",x9t:"قوائم QR وصفحات روابط",x9d:"منيو على الجوال تتحدّث أسعاره فوراً، ورابط واحد في البايو يجمع الطلب والتواصل والموقع.",vEye:"إعلانات فيديو",vTitle:"نصنع إعلانك من صور منتجاتك",vLede:"ريلز وستوري بتعليق صوتي عربي، بدون موسيقى، ومن صور المحل الحقيقية.",ad1t:"إعلان نقش ستوديو",ad1d:"25 ثانية · ريلز",ad2t:"إعلان معاني الطيب",ad2d:"21 ثانية · ريلز",s5t:"إعلانات فيديو قصيرة",s5d:"ريلز وستوري لمنتجاتك، بتعليق صوتي عربي ومن صورك الحقيقية.",s5p:"حسب الطلب",w4k:"أداة تسويق",w4t:"مخطط المحتوى الشهري",w4d:"تُدخل بيانات المشروع أول كل شهر، فتخرج خطة نشر لشهر كامل، محفوظة باسم كل عميل للتعديل لاحقاً.",cPlan:"خطة شهرية",
 w5k:"تطبيق · منصة",w5t:"منصة المشاريع المنزلية والمتاجر الصغيرة",w5d:"تطبيق يجمع أصحاب المشاريع المنزلية الذين يبيعون عبر انستجرام وواتساب في مكان واحد، بمتجر وطلبات لكل تاجر.",cStore:"متاجر",cOrders:"طلبات",
 sEye:"الخدمات",sTitle:"ما ننقشه لك",sLede:"الأسعار تبدأ من الحد المذكور، وتُحدَّد بعد فهم المشروع. كل خدمة تشمل نسختين عربية وإنجليزية.",
 s1t:"مواقع تعريفية فاخرة",s1d:"موقع يعرّف بمشروعك، سريع على الجوال، بلغتين، مع زر واتساب ونموذج طلب.",s1p:"يبدأ من 180 ر.ع",
@@ -493,7 +550,7 @@ wEye:"Selected work",wTitle:"Real projects, running every day",wLede:"From an in
 w1k:"Business system · WhatsApp automation",w1t:"Rahash — invoices delivered on WhatsApp",w1d:"Invoicing for a three-branch honey store: staff enter the customer's number and tap “Done”, and a bilingual invoice in Omani rials lands on the customer's WhatsApp. Customer records are saved, with a welcome message option without an invoice.",
 cBi:"Arabic / English",visit:"Visit the site ↗",w2v:"Scan to view menu",w2k:"Restaurants & cafés",w2t:"Digital QR menu",w2d:"A fast mobile menu whose prices update instantly, with no reprinting.",
 lb1:"Order on WhatsApp",lb3:"Find us on the map",w3k:"Digital identity",w3t:"One-link business page",w3d:"A single bio link for ordering, contact and location, dressed in the brand's own identity.",cBrand:"Custom branding",
-w4k:"Marketing tool",w4t:"Monthly content planner",w4d:"Enter a business's details at the start of each month and get a full month of posts, saved per client to revisit and edit.",cPlan:"Monthly plan",
+nav5:"Video",wLede:"Stores with a cart and WhatsApp ordering, attendance, reminder and booking systems, and 3D learning. All live — try them now.",x1k:"Online store · Redesign",x1t:"Maani Alteeb — Nizwa bukhoor",x1d:"An identity taken from the shop's own box and jar, a 'pick your bukhoor' tab view, a cart with coupons and VAT that sends the order on WhatsApp, and an admin panel for prices and products.",watchAd:"Watch the ad ↓",x2k:"Store · WhatsApp bot",x2t:"Rahash — Omani sweets",x2d:"A site whose cart sends orders on WhatsApp, plus a button-driven ordering bot: section, product, quantity, pickup or delivery, in Arabic and English.",x3k:"Perfume store",x3t:"Abaq Alabeer — Nizwa perfumes",x3d:"Perfumes and lotions with a WhatsApp cart, business quote requests and an admin panel for products and photos.",x4k:"Cafés · Demo",x4t:"BLK Coffee — Al Rayyan, Qatar",x4d:"Sectioned menu, drive-thru or dine-in ordering, order tracking and a loyalty card.",x5k:"Staff system",x5t:"Attendance & points",x5d:"Location-based staff check-in with green, red and black points and a manager dashboard.",x6k:"Care · WhatsApp",x6t:"Al Sanad — medication reminders",x6d:"WhatsApp medication reminders for the elderly that also alert their children.",x7k:"Clinic system",x7t:"Balsam Clinics",x7d:"A three-branch clinic system: appointments, bookings and an admin panel.",x8k:"Learning · 3D",x8t:"Warsha Naqsh — car learning",x8d:"A transparent car with 15 systems and 163 3D parts, failure symptoms, inspection steps and fault-code search.",x9k:"Restaurants & cafés",x9t:"QR menus & link pages",x9d:"A mobile menu with instant price updates, and one bio link for ordering, contact and location.",vEye:"Video ads",vTitle:"Ads made from your own product photos",vLede:"Reels and stories with an Arabic voiceover, no music, built from the shop's real photos.",ad1t:"Naqsh Studio ad",ad1d:"25 s · Reel",ad2t:"Maani Alteeb ad",ad2d:"21 s · Reel",s5t:"Short video ads",s5d:"Reels and stories for your products, with an Arabic voiceover and your real photos.",s5p:"On request",w4k:"Marketing tool",w4t:"Monthly content planner",w4d:"Enter a business's details at the start of each month and get a full month of posts, saved per client to revisit and edit.",cPlan:"Monthly plan",
 w5k:"App · Platform",w5t:"Home-business & small-store platform",w5d:"An app that brings home businesses selling on Instagram and WhatsApp into one place, with a storefront and orders for each merchant.",cStore:"Storefronts",cOrders:"Orders",
 sEye:"Services",sTitle:"What we engrave for you",sLede:"Prices start at the figure shown and are set once we understand the project. Every service ships in Arabic and English.",
 s1t:"Premium brand websites",s1d:"A site that introduces your business, fast on mobile, bilingual, with a WhatsApp button and request form.",s1p:"From OMR 180",
